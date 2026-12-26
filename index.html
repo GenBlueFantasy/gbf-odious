@@ -49,11 +49,29 @@ a,summary{color:var(--hl)}details,td,th{border-color:#262a31}th{background:#1b1e
 #bf table{font-variant-numeric:tabular-nums}#bf td:last-child{min-width:0}
 #bf,#levels{scroll-margin-top:15px}
 @media(max-width:720px){#windFilter .pick{grid-template-columns:1fr}#bf td,#bf th{padding:7px 4px;font-size:13px}#bf table{min-width:310px}}
+
+.advice a{color:#245337}
+#windFilter h3,#bf h3{color:var(--hl)}
+.pick article{color:#173b2d}
+#windModes{display:none}
+html[data-el="Wind"] #windModes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+html[data-el="Wind"] #template{display:none}
+#windModes button{font-size:15px;flex:1 1 165px}
+#windModes button.future:not([aria-pressed="true"]){color:#ffdc92;border:1px dashed #947547}
+.slot.plan{background:#302611;border:1px dashed #bf944d;color:#ffe1a8}
+.slot.plan small{color:#ffd88d}
+.slot.plan .ghost{aspect-ratio:7/4;display:grid;place-items:center;background:#201c14;font-weight:bold;font-size:clamp(15px,3vw,26px)}
+.mh .pic.wideArt{object-fit:contain;background:var(--h1)}
+#extraPlan:empty,#calcPlan:empty{display:none}
+#extraPlan{margin:0 0 15px}
+#extraPlan div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#extraPlan span{background:#202528;border-radius:7px;padding:9px;font-size:14px;overflow-wrap:anywhere}
+#extraPlan small{display:block;color:var(--hl)}
 </style>
 <header><div class="hero"><div><div class="ttl"><small>GRANBLUE FANTASY　/　26.12.2026</small><h1>Build grid Odious</h1></div><p>Chọn hệ để xem 10 ô vũ khí, thứ tự farm và số Fellcore cần dùng. Bấm tên món Odious để mở trang chỉ số trên GBF Wiki.</p></div><img id="hero-art" alt=""></div></header>
 <main>
 <noscript>Hãy mở file trong trình duyệt có bật JavaScript để xem các grid.</noscript>
-<section><h2>1. Chọn grid muốn build</h2><p class="advice"><b>Chỉ mang tính tham khảo.</b> Grid và ngưỡng lọc dòng phạt phụ thuộc vào đội hình, boss và mục tiêu farm. Hãy thử trước khi dùng vũ khí làm nguyên liệu. <a href="#bf">Tra mức phạt</a></p><nav id="tabs"></nav><div class="flex"><select id="template" aria-label="Chọn kiểu đội"></select></div><h3 id="summons"></h3><p id="intro"></p><div id="team" class="team"></div><div id="layout"></div><p id="tips" class="note"></p><div id="credit" class="sub"></div></section>
+<section id="wind"><h2>1. Chọn grid muốn build</h2><p class="advice"><b>Chỉ mang tính tham khảo.</b> Grid và ngưỡng lọc dòng phạt phụ thuộc vào đội hình, boss và mục tiêu farm. Hãy thử trước khi dùng vũ khí làm nguyên liệu. <a href="#bf">Tra mức phạt</a></p><nav id="tabs"></nav><div id="windModes" role="group" aria-label="Chọn mẫu Wind"></div><div class="flex"><select id="template" aria-label="Chọn kiểu đội"></select></div><h3 id="summons"></h3><p id="intro"></p><div id="team" class="team"></div><div id="layout"></div><div id="extraPlan"></div><p id="tips" class="note"></p><div id="credit" class="sub"></div></section>
 <section><h2 id="boss"></h2><p id="route"></p>
 <div id="windFilter">
 <h3>Wind GW · Dòng phạt nào đáng giữ?</h3>
@@ -61,15 +79,15 @@ a,summary{color:var(--hl)}details,td,th{border-color:#262a31}th{background:#1b1e
 <div class="pick">
 <article><b>Gougelance · 2–3 giáo</b><strong>Tắt ougi → C.A. DMG ↓</strong>Nếu cả đội không dùng ougi, mức phạt này không ảnh hưởng đòn đánh thường. Với Kengo, giữ 2 giáo Skill DMG ↓ khoảng 15% trở xuống nếu đội ít dựa vào kỹ năng.</article>
 <article><b>Demondagger · 2 dao</b><strong>Ougi → Skill DMG ↓ ≤ 15%</strong>Phương án phụ là ATK ↓ ≤ 4% nếu đã chạm trần. Tránh C.A. DMG ↓ vì dao dùng cho đội ougi. Hạn chế giảm HP khi đánh Hell dài.</article>
-<article><b>Sealhammer · 1 rìu</b><strong>Ưu tiên Skill DMG ↓ ≤ 15%</strong>Có thể dùng DEF ↓ ≤ 8% nếu đội đủ bền. Tránh mất máu mỗi lượt vì Stamina mạnh khi HP cao.</article>
+<article><b>Sealhammer · 1–2 rìu</b><strong>Tắt ougi → C.A. DMG ↓</strong>Nếu đội ít dựa vào kỹ năng, thử Skill DMG ↓ ≤ 15%. Có thể dùng DEF ↓ ≤ 8% nếu đội đủ bền. Tránh mất máu mỗi lượt vì Stamina mạnh khi HP cao.</article>
 </div>
 <details><summary>Chia bộ farm nhanh và 250 Hell</summary>
-<p><b>Đánh thường, tắt ougi</b> · Giữ 2 giáo C.A. DMG ↓ và 1 giáo Skill DMG ↓ nếu đội ít dùng kỹ năng. Đừng hy sinh tỉ lệ đánh ba lần nếu đội chưa đủ TA.</p>
+<p><b>Đánh thường, tắt ougi</b> · Để dùng chung 3 giáo, giữ 1 giáo C.A. DMG ↓ và 2 giáo Skill DMG ↓ cho Kengo. Nếu đội gây nhiều sát thương kỹ năng và tắt ougi, dùng thêm giáo C.A. DMG ↓ thay cho giáo Skill DMG ↓. Đừng hy sinh tỉ lệ đánh ba lần nếu đội chưa đủ TA.</p>
 <p><b>Kengo Full Auto</b> · Dùng 2 giáo và 2 dao. Có thể giữ thêm giáo thứ tư để đổi giữa hai bộ. Nếu cả 4 món đều trừ Skill DMG, kiểm tra tổng mức phạt và sát thương của các kỹ năng nhiều hit. Thử đổi một dao sang ATK ↓ nhẹ khi cần.</p>
 <p><b>Ví dụ ATK Lowered · Prm 4 · −9,6%</b> · Dùng tạm nếu thiếu món. Prm không cho biết còn mấy lần nâng. Mỗi cấp Exorcision tiếp theo giảm 0,3 / 0,6 / 0,9 điểm phần trăm. Nếu đã Lv5, chỉ đổi bản khác mới cải thiện được.</p></details>
 <p><a href="#bf">Xem đủ 8 dòng phạt và khoảng chỉ số</a> · <a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/page/451727855949237932.html" target="_blank" rel="noopener">Kamigame Wind</a></p></div><p class="sub">Số lượng là số vũ khí hoàn chỉnh 4★ cần giữ, tính theo các hướng build khác nhau. Chỉ nâng các món dùng trong grid đang chọn.</p><div class="scroll"><table id="names"><thead><tr><th>Vũ khí</th><th>Bản / Raid</th><th>Công dụng</th></tr></thead><tbody id="weps"></tbody></table></div>
 <details><summary>Mở raid và nâng vũ khí</summary><p>Rank 151+, mở Party Set Extra và hoàn thành Arrival of the Verboten tại Winseria Island. Làm bản 18 người để lấy summon, ba loại vũ khí đầu và Fellcore. Nhớ tự host để mở giới hạn nâng tương ứng.</p><p>Rank 200+ và clear bản thường cùng hệ để vào HARD 6 người ở các hệ đã có. Bản này có hai vũ khí riêng và vật liệu nâng summon lên 5★. Tự host HARD để mở 4★ cho vũ khí HARD. Nhắm Lv150, SL15 cho vũ khí hoàn chỉnh. Skill thứ ba trên các món tăng trần sát thương mở ở Lv120.</p></details></section>
-<section><h2>2. Tính aura và Fellcore</h2><p>Chọn cấp của hai summon. Chỉnh cấp Exorcision hiện có của từng món. Mặc định là phương án ít tốn lõi để đạt tổng 20 từ đầu với số món trong mẫu.</p>
+<section><h2>2. Tính aura và Fellcore</h2><p id="calcPlan"></p><p>Chọn cấp của hai summon. Chỉnh cấp Exorcision hiện có của từng món. Mặc định là phương án ít tốn lõi để đạt tổng 20 từ đầu với số món trong mẫu.</p>
 <div class="flex"><label>Summon chính<select id="a"></select></label><label>Summon mượn<select id="b"></select></label><label>Số món Odious<select id="n"></select></label><label>Trong đó có Exalto<select id="x"></select></label></div>
 <div id="levels"></div>
 <div id="metrics"></div><button id="opt">Bù cấp còn thiếu ít tốn nhất</button> <button id="reset">Về Lv1</button><p id="result"></p><p class="sub">Mỗi ô Lv trong máy tính ứng với một vũ khí Odious trong mẫu, theo thứ tự từ trái qua phải, từ trên xuống. Thay số món sẽ đặt lại cấp theo cách tiết kiệm nhất. Máy tính chỉ tính các món Odious cùng hệ trong 10 ô thường. Cấp gợi ý chỉ tối ưu chi phí, bạn nên ưu tiên các món có dòng phạt nặng hơn nếu chi phí ngang nhau. Chi phí chỉ gồm Exorcision, chưa tính uncap hay đổi bản có chỉ số tốt hơn.</p>
@@ -207,9 +225,13 @@ const data=[
 ['Earth','Narophirmidas','Desire',kam+'452451174562438163.html','Ưu tiên 3 cung, sau đó 1 đàn và 1 katana. Từ bản thứ hai của hai món phụ, chỉ nâng khi đã chọn đúng mẫu.',[
 ['Lusterbow','2–3',core],['Heartstrings','1–2','Chí mạng, giới hạn hồi máu và sát thương kỹ năng.'],['Demonedge','1–2','ATK, chí mạng và tỉ lệ đánh nhiều lần.']],[
 ['Ougi • Andromeda',['Andromeda',0,0,0,1,2,'Ultima Katana',1,2,op],'Mẫu Kamigame dùng Andromeda Lv250. Đây là ví dụ cho người đã sở hữu đàn.','Nếu chưa có Andromeda, thử đổi sang Kengo với Unsigned Kaneshige hệ Earth. Đó là biến thể cần thử lại vòng ougi, không cần mua đàn chỉ để thử Odious.']]],
-['Wind','Macutanmacar','Liberation',kam+'451727855949237932.html','Ưu tiên 2 giáo và 2 dao. Thêm giáo thứ ba cho bản linh hoạt, thêm rìu nếu cần giới hạn hồi máu.',[
-['Gougelance','2–3',core],['Demondagger','2',gun],['Sealhammer','0–1','Stamina, TA và giới hạn hồi máu.']],[
-['Kengo • Ougi và Seofon',['Unsigned Kaneshige',0,0,'Sette di Spade',1,1,'Sette di Spade','Ultima Sword',op,'Sette di Spade'],'Bản điều chỉnh dùng Dark Opus Magna ở ô 08. Mẫu gốc Kamigame dùng Gateway-Star Sword 5★ ở ô này. Dùng Kaneshige hệ Wind với emblem Devilry. Ba kiếm Seofon bổ sung trần sát thương đặc biệt.','Chọn thức tỉnh DEF cho kiếm Seofon nếu thiếu HP. Chỉ có 4 món Odious nên cần nâng cả 4 lên Lv5 để tối đa aura.']]],
+['Wind','Macutanmacar','Liberation',kam+'451727855949237932.html','Mục tiêu linh hoạt cho cả hai lối chơi là 7 món 4★ gồm 3 giáo Amp, 2 dao ougi và 2 rìu Big Stamina. Ưu tiên 2 giáo + 2 dao cho Kengo, hoặc 3 giáo + 1 rìu cho đánh thường. Giữ rìu thứ hai có dòng tốt để thử khi duy trì được HP cao. Chỉ nâng các món đang dùng.',[
+['Gougelance','2–3',core],['Demondagger','2',gun],['Sealhammer','1–2','Stamina, TA và giới hạn hồi máu.']],[
+['Kengo • Ougi và Seofon',['Unsigned Kaneshige',0,0,'Sette di Spade',1,1,'Sette di Spade','Ultima Sword',op,'Sette di Spade'],'Bản điều chỉnh dùng Dark Opus Magna ở ô 08. Mẫu gốc Kamigame dùng Gateway-Star Sword 5★ ở ô này. Dùng Kaneshige hệ Wind với emblem Devilry. Ba kiếm Seofon bổ sung trần sát thương đặc biệt.','Chọn thức tỉnh DEF cho kiếm Seofon nếu thiếu HP. Chỉ có 4 món Odious nên cần nâng cả 4 lên Lv5 để tối đa aura.'],
+['AA / Skill · Thử 2 rìu',[op,0,0,0,2,2,'Gateway-Star Sword 5★','Sette di Spade','Sette di Spade','Ultima Sword'],'Gợi ý thử ngay cho đội đánh thường hoặc kỹ năng giữ được HP cao. Dùng class cầm giáo với Dark Opus Wind làm vũ khí chính. Hai kiếm Seofon là ô linh hoạt.','So sánh với bản 1 rìu trên cùng boss. Nếu HP tụt nhanh, đổi rìu thứ hai lấy món tăng độ bền. Với đội thiên kỹ năng, tránh cộng dồn Skill DMG ↓.'],
+['Giả định · AA / Skill',[op,0,0,0,2,2,'Exalto','Exalto','Vitiation','Vitiation'],'3 giáo Amp + 2 rìu Big Stamina + 4 ô HARD. Cầm Dark Opus Wind làm vũ khí chính để đủ 10 ô.','Nếu class không cầm được giáo, dùng vũ khí chính phù hợp và đưa Dark Opus xuống thay giáo Amp thứ ba. Thử 1 rìu nếu đội thường mất HP.'],
+['Giả định · Kengo CA',['Unsigned Kaneshige',0,0,op,1,1,'Exalto','Exalto','Vitiation','Vitiation'],'Kengo dùng 2 dao ougi thay cho 2 rìu. Giữ Kaneshige và Dark Opus nên chỉ còn 2 ô giáo Amp khi dùng đủ 4 ô HARD.','Muốn dùng đủ 3 giáo Amp thì thay một ô HARD bằng giáo thứ ba. Chọn ô thay sau khi biết hiệu ứng thực tế. Không dồn cả 3 giáo và 4 món HARD vào 10 ô cùng Kaneshige, Dark Opus và 2 dao.']]],
+
 ['Light','Papahlukruva','Knowledge',gw+'596306','Làm 2–3 súng trước. Đội đánh kỹ năng thêm nắm đấm, rồi katana HARD. Rìu HARD hữu ích nếu muốn tăng sát thương cố định.',[
 ['Blightrifle','2–3',core],['Machinahand','1–2','Tăng sát thương kỹ năng, đổi lại mất 10% HP từ Tyranny mỗi món.'],['Spirelance','0–1','Stamina, DA và TA.'],['Fiendaxe','1–3',ex],['Abyssblade','1–2',sk]],[
 ['Kỹ năng • Hai đầu',['Harmonia',0,0,0,1,3,4,4,op,'Ultima theo đội'],'Đề xuất để thử đội nhiều kỹ năng gây sát thương. Mẫu dùng class cầm đàn. Nếu thiếu Harmonia, chọn vũ khí chính hệ Light theo class.','Nếu dùng thêm Harmonia thứ hai, kiểm tra tổng sát thương cộng thêm trước khi làm thêm rìu. Kiểm tra HP sau khi gắn Machinahand. Nguồn GameWith giải thích mức cộng sát thương của Fiendaxe.']]]
@@ -234,13 +256,27 @@ $('weps').innerHTML=state[5].map(([w,c,r],j)=>'<tr><td><div class="wcell">'+img(
 const choices=[[0,'Khác'],[1,'0–2★'],[2,'3★'],[2.5,'4★'],[3,'5★']].slice(0,state[5].length===3?4:5);
 opts($('a'),choices);opts($('b'),choices);paint()
 }
+const isPlan=w=>w==='Exalto'||w==='Vitiation';
 function paint(){
 const [title,grid,intro,tips,one,team]=state[6][+$('template').value],cap=state[5].length===3||title.includes('Chỉ farm')?2.5:3;
+const future=grid.some(isPlan),wind=state[0]==='Wind';
+$('windModes').innerHTML=wind?state[6].map(([name,items],k)=>'<button type="button" class="'+(items.some(isPlan)?'future':'')+'" aria-pressed="'+(k===+$('template').value)+'" onclick="pickWind('+k+')">'+name+'</button>').join(''):'';
+$('calcPlan').className=future?'note':'';
+$('calcPlan').textContent=future?'Mẫu giả định · Máy tính chỉ tính giáo, rìu hoặc dao Wind đang có. Bốn ô HARD chưa được tính vào aura, Exorcision hay chi phí.':'';
+$('extraPlan').innerHTML=future?'<p class="sub">Nếu raid cho phép 13 ô, chọn 3 món đủ điều kiện Extra theo nhu cầu.</p><div>'+['Tăng sát thương','Tăng HP hoặc DEF','Bổ sung trần sát thương'].map((v,k)=>'<span><small>Extra '+(k+1)+'</small>'+v+'</span>').join('')+'</div>':'';
 $('a').value=cap;$('b').value=one?0:cap;
-$('summons').textContent=state[1]+' × '+(one?'summon khác':state[1]);$('intro').textContent=intro;$('tips').textContent=tips;$('team').innerHTML=pics(team||[]);
-$('credit').innerHTML=link(state[3],state[3].includes('kamigame')?'Kamigame • Xem bài gốc':'GameWith • Xem bài gốc')+'　·　'+link(wiki+state[1]+'_(Summon)','Aura '+state[1]);
-$('layout').innerHTML=grid.map((w,j)=>{const f=typeof w==='number',id=artId(f?state[5][w][0]:w);return '<div class="slot '+(!j?'mh':!f?'':w<3?'base':'hard')+'">'+(!j?'<picture><source media="(max-width:620px)" srcset="'+IMG[id]+'">'+img(id+'L','pic')+'</picture>':img(id,'pic'))+'<div class="cap"><small>'+(!j?'Vũ khí chính':('0'+j+' · '+(f?w<3?'18 người':'HARD':'Bổ trợ')))+'</small><b>'+(f?link(wiki+state[5][w][0]+'_of_'+state[2]+'_Verboten',state[5][w][0]):w)+'</b></div></div>'}).join('');odious=grid.filter(w=>typeof w==='number').map(w=>ART[state[5][w][0]]);
+$('summons').textContent=state[1]+' × '+(one?'summon khác':state[1]);$('intro').className=future?'note':'';
+$('intro').textContent=(future?'GIẢ ĐỊNH · Bốn ô HARD chỉ mô phỏng cách xếp của hệ khác. Tên, kỹ năng và số bản cần farm cho Wind chưa được xác nhận. ':'')+intro;$('tips').textContent=tips;$('team').innerHTML=pics(team||[]);
+$('credit').innerHTML=(wind&&+$('template').value>0?'Mẫu tham khảo tự phối · ':'')+link(state[3],state[3].includes('kamigame')?(wind?'Kamigame · Đối chiếu mẫu hiện tại':'Kamigame • Xem bài gốc'):'GameWith • Xem bài gốc')+'　·　'+link(wiki+state[1]+'_(Summon)','Aura '+state[1]);
+$('layout').innerHTML=grid.map((w,j)=>{
+if(isPlan(w))return '<div class="slot plan"><div class="ghost">HARD ?</div><div class="cap"><small>0'+j+' · Giả định</small><b>'+w+'</b></div></div>';
+const f=typeof w==='number',id=artId(f?state[5][w][0]:w);return '<div class="slot '+(!j?'mh':!f?'':w<3?'base':'hard')+'">'+(!j?'<picture><source media="(max-width:620px)" srcset="'+IMG[id]+'">'+(IMG[id+'L']?img(id+'L','pic'):img(id,'pic wideArt'))+'</picture>':img(id,'pic'))+'<div class="cap"><small>'+(!j?'Vũ khí chính':('0'+j+' · '+(f?w<3?'18 người':'HARD':'Bổ trợ')))+'</small><b>'+(f?link(wiki+state[5][w][0]+'_of_'+state[2]+'_Verboten',state[5][w][0]):w)+'</b></div></div>'}).join('');odious=grid.filter(w=>typeof w==='number').map(w=>ART[state[5][w][0]]);
 $('n').value=grid.filter(w=>typeof w==='number').length;resize(grid.filter(w=>w===3).length)
+}
+function pickWind(k){
+$('template').value=String(k);paint();
+const active=$('windModes').querySelector('[aria-pressed="true"]');
+if(active)active.focus({preventScroll:true})
 }
 function resize(x){opts($('x'),nums(state[5].length===3?0:Math.min(4,+$('n').value)));$('x').value=Math.min(x,+$('x').lastElementChild.value);lv=Array(+$('n').value).fill(1);optimize()}
 function sum(v){return v.reduce((a,b)=>a+b,0)}
@@ -250,5 +286,5 @@ function calc(){const S=sum(lv),x=+$('x').value,c=sum(lv.map(v=>[0,0,5,15,35,65]
 $('metrics').innerHTML=[[S+' / 20','Tổng cấp'],[total+'%','Aura Odious'],[img(EL[idx][1])+c,'Fellcore từ Lv1']].map(([v,t])=>'<div><strong>'+v+'</strong>'+t+'</div>').join('');
 let v=lv.slice(),cost=0;while(sum(v)<20&&Math.min(...v)<5){let j=v.indexOf(Math.min(...v));cost+=[0,5,10,20,30][v[j]++]}
 $('result').textContent=(S>=20?'Đã đủ cấp cho aura tối đa của từng summon. ':sum(v)<20?'Cần ít nhất 4 món để đạt tổng 20. ':'Còn thiếu '+(20-S)+' cấp. Cần thêm ít nhất '+cost+' Fellcore. ')+(total>=280?'Đã đạt mốc 280%.':'Còn thiếu '+(280-total)+' điểm phần trăm nếu cần mốc 280%.')+(a+b===0?' Cả hai summon đều không tăng skill Odious.':'')}
-opts($('n'),nums(10,1));$('n').onchange=()=>resize(+$('x').value);$('a').onchange=$('b').onchange=$('x').onchange=calc;$('opt').onclick=optimize;$('reset').onclick=()=>{lv.fill(1);render()};$('template').onchange=paint;choose(0)
+opts($('n'),nums(10,1));$('n').onchange=()=>resize(+$('x').value);$('a').onchange=$('b').onchange=$('x').onchange=calc;$('opt').onclick=optimize;$('reset').onclick=()=>{lv.fill(1);render()};$('template').onchange=paint;choose(location.hash==='#wind'?4:0)
 </script></html>
