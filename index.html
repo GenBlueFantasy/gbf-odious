@@ -38,19 +38,62 @@ a,summary{color:var(--hl)}details,td,th{border-color:#262a31}th{background:#1b1e
 .mh{grid-column:1/-1;grid-row:auto;flex-direction:row;align-items:center}.mh picture{flex:0 0 48%}.mh .pic{position:static;height:auto;aspect-ratio:7/4}.mh b{font-size:18px}
 .team{gap:6px}.team figure{width:58px;font-size:12px}.team img{width:58px;height:58px}
 .wcell{flex-direction:column;align-items:flex-start;gap:4px}.wcell img{width:84px}#levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#levels img{width:100%}#metrics img{width:24px;height:24px}}
+
+.advice{background:#fff3d9;color:#553913;border-left:4px solid #be822c;padding:10px 14px;border-radius:7px;font-size:16px}
+#windFilter{display:none}html[data-el="Wind"] #windFilter{display:block}
+#windFilter h3,#bf h3{color:var(--ac);margin-top:14px}
+#windFilter .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.pick article{background:#edf7ef;border-radius:10px;padding:13px;font-size:16px}
+.pick b,.pick strong{display:block;color:#195c36}.pick strong{margin:6px 0}
+#bf td:nth-child(3){color:#166449;font-weight:bold;background:#edf8f3}
+#bf table{font-variant-numeric:tabular-nums}#bf td:last-child{min-width:0}
+#bf,#levels{scroll-margin-top:15px}
+@media(max-width:720px){#windFilter .pick{grid-template-columns:1fr}#bf td,#bf th{padding:7px 4px;font-size:13px}#bf table{min-width:310px}}
 </style>
 <header><div class="hero"><div><div class="ttl"><small>GRANBLUE FANTASY　/　26.12.2026</small><h1>Build grid Odious</h1></div><p>Chọn hệ để xem 10 ô vũ khí, thứ tự farm và số Fellcore cần dùng. Bấm tên món Odious để mở trang chỉ số trên GBF Wiki.</p></div><img id="hero-art" alt=""></div></header>
 <main>
 <noscript>Hãy mở file trong trình duyệt có bật JavaScript để xem các grid.</noscript>
-<section><h2>1. Chọn grid muốn build</h2><nav id="tabs"></nav><div class="flex"><select id="template" aria-label="Chọn kiểu đội"></select></div><h3 id="summons"></h3><p id="intro"></p><div id="team" class="team"></div><div id="layout"></div><p id="tips" class="note"></p><div id="credit" class="sub"></div></section>
-<section><h2 id="boss"></h2><p id="route"></p><p class="sub">Số lượng là số vũ khí hoàn chỉnh 4★ cần giữ, tính theo các hướng build khác nhau. Chỉ nâng các món dùng trong grid đang chọn.</p><div class="scroll"><table id="names"><thead><tr><th>Vũ khí</th><th>Bản / Raid</th><th>Công dụng</th></tr></thead><tbody id="weps"></tbody></table></div>
+<section><h2>1. Chọn grid muốn build</h2><p class="advice"><b>Chỉ mang tính tham khảo.</b> Grid và ngưỡng lọc dòng phạt phụ thuộc vào đội hình, boss và mục tiêu farm. Hãy thử trước khi dùng vũ khí làm nguyên liệu. <a href="#bf">Tra mức phạt</a></p><nav id="tabs"></nav><div class="flex"><select id="template" aria-label="Chọn kiểu đội"></select></div><h3 id="summons"></h3><p id="intro"></p><div id="team" class="team"></div><div id="layout"></div><p id="tips" class="note"></p><div id="credit" class="sub"></div></section>
+<section><h2 id="boss"></h2><p id="route"></p>
+<div id="windFilter">
+<h3>Wind GW · Dòng phạt nào đáng giữ?</h3>
+<p class="sub">Ưu tiên Prm 1–2 khi cùng loại phạt. Prm 3 đúng dòng vẫn dùng được. Các mốc % dưới đây là gợi ý ở Exorcision Lv5, tính theo độ lớn của mức phạt.</p>
+<div class="pick">
+<article><b>Gougelance · 2–3 giáo</b><strong>Tắt ougi → C.A. DMG ↓</strong>Nếu cả đội không dùng ougi, mức phạt này không ảnh hưởng đòn đánh thường. Với Kengo, giữ 2 giáo Skill DMG ↓ khoảng 15% trở xuống nếu đội ít dựa vào kỹ năng.</article>
+<article><b>Demondagger · 2 dao</b><strong>Ougi → Skill DMG ↓ ≤ 15%</strong>Phương án phụ là ATK ↓ ≤ 4% nếu đã chạm trần. Tránh C.A. DMG ↓ vì dao dùng cho đội ougi. Hạn chế giảm HP khi đánh Hell dài.</article>
+<article><b>Sealhammer · 1 rìu</b><strong>Ưu tiên Skill DMG ↓ ≤ 15%</strong>Có thể dùng DEF ↓ ≤ 8% nếu đội đủ bền. Tránh mất máu mỗi lượt vì Stamina mạnh khi HP cao.</article>
+</div>
+<details><summary>Chia bộ farm nhanh và 250 Hell</summary>
+<p><b>Đánh thường, tắt ougi</b> · Giữ 2 giáo C.A. DMG ↓ và 1 giáo Skill DMG ↓ nếu đội ít dùng kỹ năng. Đừng hy sinh tỉ lệ đánh ba lần nếu đội chưa đủ TA.</p>
+<p><b>Kengo Full Auto</b> · Dùng 2 giáo và 2 dao. Có thể giữ thêm giáo thứ tư để đổi giữa hai bộ. Nếu cả 4 món đều trừ Skill DMG, kiểm tra tổng mức phạt và sát thương của các kỹ năng nhiều hit. Thử đổi một dao sang ATK ↓ nhẹ khi cần.</p>
+<p><b>Ví dụ ATK Lowered · Prm 4 · −9,6%</b> · Dùng tạm nếu thiếu món. Prm không cho biết còn mấy lần nâng. Mỗi cấp Exorcision tiếp theo giảm 0,3 / 0,6 / 0,9 điểm phần trăm. Nếu đã Lv5, chỉ đổi bản khác mới cải thiện được.</p></details>
+<p><a href="#bf">Xem đủ 8 dòng phạt và khoảng chỉ số</a> · <a href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/page/451727855949237932.html" target="_blank" rel="noopener">Kamigame Wind</a></p></div><p class="sub">Số lượng là số vũ khí hoàn chỉnh 4★ cần giữ, tính theo các hướng build khác nhau. Chỉ nâng các món dùng trong grid đang chọn.</p><div class="scroll"><table id="names"><thead><tr><th>Vũ khí</th><th>Bản / Raid</th><th>Công dụng</th></tr></thead><tbody id="weps"></tbody></table></div>
 <details><summary>Mở raid và nâng vũ khí</summary><p>Rank 151+, mở Party Set Extra và hoàn thành Arrival of the Verboten tại Winseria Island. Làm bản 18 người để lấy summon, ba loại vũ khí đầu và Fellcore. Nhớ tự host để mở giới hạn nâng tương ứng.</p><p>Rank 200+ và clear bản thường cùng hệ để vào HARD 6 người ở các hệ đã có. Bản này có hai vũ khí riêng và vật liệu nâng summon lên 5★. Tự host HARD để mở 4★ cho vũ khí HARD. Nhắm Lv150, SL15 cho vũ khí hoàn chỉnh. Skill thứ ba trên các món tăng trần sát thương mở ở Lv120.</p></details></section>
 <section><h2>2. Tính aura và Fellcore</h2><p>Chọn cấp của hai summon. Chỉnh cấp Exorcision hiện có của từng món. Mặc định là phương án ít tốn lõi để đạt tổng 20 từ đầu với số món trong mẫu.</p>
 <div class="flex"><label>Summon chính<select id="a"></select></label><label>Summon mượn<select id="b"></select></label><label>Số món Odious<select id="n"></select></label><label>Trong đó có Exalto<select id="x"></select></label></div>
 <div id="levels"></div>
 <div id="metrics"></div><button id="opt">Bù cấp còn thiếu ít tốn nhất</button> <button id="reset">Về Lv1</button><p id="result"></p><p class="sub">Mỗi ô Lv trong máy tính ứng với một vũ khí Odious trong mẫu, theo thứ tự từ trái qua phải, từ trên xuống. Thay số món sẽ đặt lại cấp theo cách tiết kiệm nhất. Máy tính chỉ tính các món Odious cùng hệ trong 10 ô thường. Cấp gợi ý chỉ tối ưu chi phí, bạn nên ưu tiên các món có dòng phạt nặng hơn nếu chi phí ngang nhau. Chi phí chỉ gồm Exorcision, chưa tính uncap hay đổi bản có chỉ số tốt hơn.</p>
 <details><summary>Cách tính và mốc 280%</summary><p>Gọi S là tổng cấp Exorcision, tối đa 20 khi tính aura. Mỗi summon Odious 0–2★ cho 40 + S %, 3★ cho 80 + 2S %, 4★ cho 100 + 2,5S %, 5★ cho 120 + 3S %. Mỗi Exalto đúng hệ cộng 25 điểm phần trăm, tối đa 100. Các chỉ số thập phân là giá trị theo công thức.</p><p>280% là điều kiện của một số skill như một số chìa Dark Opus từ Lucilius Zero. Hai đầu 4★ đạt 300% ở S = 20. Một đầu 5★ đạt 180%, nên muốn chạm 280% cần thêm bốn Exalto. Không cộng aura Magna hoặc Primal vào dòng Odious. Đạt ngưỡng không đảm bảo sát thương cao hơn.</p><p>Giá nâng từng nấc từ Lv1 là 5, 10, 20, 30 Fellcore. Nâng đều những món sẽ dùng lâu dài trước. Sau mốc 20, nâng tiếp vẫn có thể giảm chỉ số phạt.</p></details></section>
-<section><h2>3. Chọn dòng phạt trước khi nâng</h2><p><b>Permeation càng thấp càng tốt khi cùng loại phạt.</b> Ưu tiên mức 1–2. Một dòng mức 3 ít ảnh hưởng đến đội vẫn có thể đáng giữ hơn mức 1 trừ đúng loại sát thương bạn đang dùng.</p>
+<section id="bf"><h2>3. Chọn dòng phạt trước khi nâng</h2>
+<p><b>Prm (Permeation)</b> cho biết mức phạt lúc rơi, từ 1 đến 6. <b>Exorcision</b> là cấp đã nâng từ 1 đến 5. Mỗi lần nâng sẽ giảm phạt ngẫu nhiên. Khi so hai món đã nâng, hãy nhìn cả % thực tế.</p>
+<h3>Tra nhanh theo % trên vũ khí</h3>
+<p class="sub">Đọc theo độ lớn, ví dụ −9,6% tra là 9,6%. Cột “Lúc rơi” ghi khoảng ban đầu. Hai cột cuối là ngưỡng tham khảo ở Lv5 cho đội có dùng chỉ số đó. Vượt mốc “Dùng tạm” thì ưu tiên tìm bản tốt hơn.</p>
+<div class="scroll"><table><thead><tr><th>Dòng phạt</th><th>Lúc rơi</th><th>Đẹp</th><th>Dùng tạm</th></tr></thead><tbody>
+<tr><td>ATK ↓</td><td>6–16%</td><td>≤ 4%</td><td>≤ 6%</td></tr>
+<tr><td>DEF ↓</td><td>13–33%</td><td>≤ 8%</td><td>≤ 12%</td></tr>
+<tr><td>Multiattack ↓</td><td>10–25%</td><td>≤ 6%</td><td>≤ 9%</td></tr>
+<tr><td>C.A. DMG ↓</td><td>22–50%</td><td>≤ 15%</td><td>≤ 22%</td></tr>
+<tr><td>Skill DMG ↓</td><td>22–50%</td><td>≤ 15%</td><td>≤ 22%</td></tr>
+<tr><td>HP ↓</td><td>22–50%</td><td>≤ 12%</td><td>≤ 16%</td></tr>
+<tr><td>Turn DMG</td><td>6–16%</td><td>Tránh FA dài</td><td>Trận ngắn</td></tr>
+<tr><td>Debuff Success ↓</td><td>6–16%</td><td>≤ 4%</td><td>≤ 6%</td></tr>
+</tbody></table></div>
+<details><summary>Giới hạn thực tế và mức giảm mỗi lần nâng</summary><p>Từ Lv1 lên Lv5 có 4 lần giảm. Mức tốt nhất cần cả Prm 1 và cả 4 lần đều ra mức giảm cao nhất.</p><ul>
+<li>ATK, Turn DMG, Debuff Success · giảm 0,3 / 0,6 / 0,9 điểm mỗi cấp, tốt nhất 2,4%.</li>
+<li>DEF · giảm 0,6 / 1,2 / 1,8 điểm, tốt nhất 5,8%.</li>
+<li>Multiattack · giảm 0,5 / 1 / 1,5 điểm, tốt nhất 4%.</li>
+<li>C.A. DMG, Skill DMG, HP · giảm 1 / 2 / 3 điểm, tốt nhất 10%.</li></ul><a href="https://gbf.wiki/Befoulments" target="_blank" rel="noopener">GBF Wiki · Befoulments</a></details>
+<h3>Chọn theo nguồn sát thương</h3><p><b>Permeation càng thấp càng tốt khi cùng loại phạt.</b> Ưu tiên mức 1–2. Một dòng mức 3 ít ảnh hưởng đến đội vẫn có thể đáng giữ hơn mức 1 trừ đúng loại sát thương bạn đang dùng.</p>
 <div class="scroll"><table><tr><th>Đội</th><th>Có thể giữ</th><th>Ưu tiên loại ra</th></tr>
 <tr><td>Kengo ougi</td><td>Skill DMG ↓ nhẹ nếu ít sát thương kỹ năng, hoặc ATK ↓ nhỏ khi đã chạm trần.</td><td>C.A. DMG ↓, mất máu mỗi lượt. Hạn chế giảm tỉ lệ gây hiệu ứng bất lợi khi phải tự solo.</td></tr>
 <tr><td>Ereshkigal đánh thường</td><td>C.A. DMG ↓ nếu tắt ougi. Có thể nhận DEF ↓ trong trận kết thúc trước khi bị đánh.</td><td>Multiattack ↓ khi chưa chắc chắn đánh ba lần, ATK ↓ lớn.</td></tr>
@@ -166,7 +209,7 @@ const data=[
 ['Ougi • Andromeda',['Andromeda',0,0,0,1,2,'Ultima Katana',1,2,op],'Mẫu Kamigame dùng Andromeda Lv250. Đây là ví dụ cho người đã sở hữu đàn.','Nếu chưa có Andromeda, thử đổi sang Kengo với Unsigned Kaneshige hệ Earth. Đó là biến thể cần thử lại vòng ougi, không cần mua đàn chỉ để thử Odious.']]],
 ['Wind','Macutanmacar','Liberation',kam+'451727855949237932.html','Ưu tiên 2 giáo và 2 dao. Thêm giáo thứ ba cho bản linh hoạt, thêm rìu nếu cần giới hạn hồi máu.',[
 ['Gougelance','2–3',core],['Demondagger','2',gun],['Sealhammer','0–1','Stamina, TA và giới hạn hồi máu.']],[
-['Kengo • Ougi và Seofon',['Unsigned Kaneshige',0,0,'Sette di Spade',1,1,'Sette di Spade','Ultima Sword','Gateway-Star Sword 5★','Sette di Spade'],'Theo Kamigame. Dùng Kaneshige hệ Wind với emblem Devilry. Ba kiếm Seofon bổ sung trần sát thương đặc biệt.','Chọn thức tỉnh DEF cho kiếm Seofon nếu thiếu HP. Chỉ có 4 món Odious nên cần nâng cả 4 lên Lv5 để tối đa aura.']]],
+['Kengo • Ougi và Seofon',['Unsigned Kaneshige',0,0,'Sette di Spade',1,1,'Sette di Spade','Ultima Sword',op,'Sette di Spade'],'Bản điều chỉnh dùng Dark Opus Magna ở ô 08. Mẫu gốc Kamigame dùng Gateway-Star Sword 5★ ở ô này. Dùng Kaneshige hệ Wind với emblem Devilry. Ba kiếm Seofon bổ sung trần sát thương đặc biệt.','Chọn thức tỉnh DEF cho kiếm Seofon nếu thiếu HP. Chỉ có 4 món Odious nên cần nâng cả 4 lên Lv5 để tối đa aura.']]],
 ['Light','Papahlukruva','Knowledge',gw+'596306','Làm 2–3 súng trước. Đội đánh kỹ năng thêm nắm đấm, rồi katana HARD. Rìu HARD hữu ích nếu muốn tăng sát thương cố định.',[
 ['Blightrifle','2–3',core],['Machinahand','1–2','Tăng sát thương kỹ năng, đổi lại mất 10% HP từ Tyranny mỗi món.'],['Spirelance','0–1','Stamina, DA và TA.'],['Fiendaxe','1–3',ex],['Abyssblade','1–2',sk]],[
 ['Kỹ năng • Hai đầu',['Harmonia',0,0,0,1,3,4,4,op,'Ultima theo đội'],'Đề xuất để thử đội nhiều kỹ năng gây sát thương. Mẫu dùng class cầm đàn. Nếu thiếu Harmonia, chọn vũ khí chính hệ Light theo class.','Nếu dùng thêm Harmonia thứ hai, kiểm tra tổng sát thương cộng thêm trước khi làm thêm rìu. Kiểm tra HP sau khi gắn Machinahand. Nguồn GameWith giải thích mức cộng sát thương của Fiendaxe.']]]
